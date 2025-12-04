@@ -43,7 +43,6 @@ class ManagerServiceTest {
         // given
         long todoId = 1L;
         given(todoRepository.findById(todoId)).willReturn(Optional.empty());
-        // given이 설정인데 지금 조건이 Todo가 없어야되니까 이렇게 설정됨.
 
         // when & then
         InvalidRequestException exception = assertThrows(InvalidRequestException.class, () -> managerService.getManagers(todoId));
